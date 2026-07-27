@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # API Health Monitor
 
 Standalone UI and CLI checker for websites and REST APIs.
@@ -92,3 +93,6 @@ Add absolute URLs if you want to use the CLI:
 ```cron
 */5 * * * * cd /path/to/api-health-monitor && /usr/bin/node check-api-health.mjs >> api-health.log 2>&1
 ```
+=======
+# Api-health-monitor
+>>>>>>> 0b7a662ce4bac13358a2dd3c6357d98d5c9cd88f
