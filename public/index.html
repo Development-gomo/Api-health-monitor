@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>API Health Monitor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400&family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div class="brand-lockup">
+          <div>
+            <h1>API Health Monitor</h1>
+            <p id="summary">Loading monitor state...</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="runNow" class="primary">Run all</button>
+          <span id="saveState" class="state-pill">Idle</span>
+        </div>
+      </header>
+
+      <nav class="tabs" aria-label="Monitor sections">
+        <button class="tab active" data-tab="projects" type="button">Projects <span id="projectsBadge">0</span></button>
+        <button class="tab" data-tab="add" type="button">Add project</button>
+        <button class="tab" data-tab="alerts" type="button">Alerts</button>
+        <button class="tab" data-tab="history" type="button">History <span id="historyBadge">0</span></button>
+      </nav>
+
+      <section id="projectsPanel" class="tab-panel active" data-tab-panel="projects">
+        <div class="project-layout">
+          <aside class="project-sidebar">
+            <div class="section-head">
+              <h2>Projects</h2>
+              <span id="checkCount" class="muted"></span>
+            </div>
+            <div id="projectNav" class="project-nav"></div>
+          </aside>
+
+          <section class="project-detail">
+            <div id="projectDetail"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="tab-panel" data-tab-panel="add">
+        <div class="split-panel">
+          <section class="panel">
+            <div class="section-head">
+              <h2>Add Project</h2>
+            </div>
+            <form id="siteForm" class="form-grid">
+              <label>
+                Label
+                <input id="siteName" placeholder="Production API" />
+              </label>
+              <label class="wide">
+                Website or REST endpoint URL
+                <input id="siteUrl" required placeholder="https://example.com or https://api.example.com/v1/status" />
+              </label>
+              <button type="submit" class="primary">Add project</button>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="section-head">
+              <h2>Advanced API</h2>
+            </div>
+            <form id="addForm" class="advanced-grid">
+              <label>
+                Project
+                <select id="checkProject"></select>
+              </label>
+              <label>
+                Name
+                <input id="checkName" placeholder="Custom API" />
+              </label>
+              <label class="wide">
+                API URL
+                <input id="checkUrl" required placeholder="https://api.example.com/v1/status" />
+              </label>
+              <label class="checkbox">
+                <input id="expectJson" type="checkbox" checked />
+                Expect JSON
+              </label>
+              <button type="submit">Add API</button>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <section class="tab-panel" data-tab-panel="alerts">
+        <section class="panel alert-panel">
+          <div class="section-head">
+            <h2>Alert Settings</h2>
+          </div>
+          <form id="settingsForm" class="settings-grid">
+            <label class="switch-row">
+              <input id="enabled" type="checkbox" />
+              Enable scheduled monitoring
+            </label>
+            <label>
+              Interval minutes
+              <input id="intervalMinutes" type="number" min="1" value="5" />
+            </label>
+            <label>
+              Timeout ms
+              <input id="timeoutMs" type="number" min="1000" value="15000" />
+            </label>
+            <label>
+              Retries
+              <input id="retries" type="number" min="0" value="1" />
+            </label>
+            <label class="switch-row">
+              <input id="alertEveryFailure" type="checkbox" />
+              Alert every failed run
+            </label>
+            <label class="switch-row">
+              <input id="alertOnRecovery" type="checkbox" checked />
+              Alert when recovered
+            </label>
+            <label class="wide">
+              Google Chat webhook
+              <input id="googleChatWebhookUrl" placeholder="https://chat.googleapis.com/v1/spaces/..." />
+            </label>
+            <label class="switch-row wide">
+              <input id="emailEnabled" type="checkbox" />
+              Send email via SMTP
+            </label>
+            <label>
+              SMTP host
+              <input id="emailHost" placeholder="smtp.gmail.com" />
+            </label>
+            <label>
+              Port
+              <input id="emailPort" type="number" value="465" />
+            </label>
+            <label class="switch-row">
+              <input id="emailSecure" type="checkbox" checked />
+              Use SSL/TLS
+            </label>
+            <label>
+              SMTP username
+              <input id="emailUsername" autocomplete="username" />
+            </label>
+            <label>
+              SMTP password
+              <input id="emailPassword" type="password" autocomplete="new-password" placeholder="App password or SMTP password" />
+            </label>
+            <label>
+              From email
+              <input id="emailFrom" placeholder="alerts@example.com" />
+            </label>
+            <label>
+              To email
+              <input id="emailTo" placeholder="you@example.com" />
+            </label>
+            <div class="form-actions wide">
+              <button type="submit" class="primary">Save settings</button>
+              <button id="testAlert" type="button">Test alert</button>
+            </div>
+          </form>
+        </section>
+      </section>
+
+      <section class="tab-panel" data-tab-panel="history">
+        <section class="panel">
+          <div class="section-head">
+            <h2>Recent Runs</h2>
+          </div>
+          <div id="history" class="history"></div>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

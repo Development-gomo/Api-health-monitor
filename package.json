@@ -1,0 +1,14 @@
+{
+  "name": "api-health-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node check-api-health.mjs",
+    "check:quiet": "node check-api-health.mjs --quiet"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
